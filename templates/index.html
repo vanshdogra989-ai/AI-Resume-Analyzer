@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="background">
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+</div>
+<div class="container">
+<div class="hero">
+<h1>🤖 AI Resume Analyzer</h1>
+<p>Powered by <span>Google Gemini AI</span><br>Upload your resume and receive instant ATS score, strengths, weaknesses and improvement suggestions.</p>
+</div>
+<form id="resume-form">
+<div class="upload-card">
+<label class="upload-box">
+<input type="file" id="resume_file" name="resume_file" accept=".pdf" hidden>
+<div class="upload-icon">📄</div>
+<h3>Upload Resume</h3>
+<p>Choose your PDF Resume</p>
+</label>
+</div>
+<div class="divider">OR</div>
+<div class="input-card">
+<label>Resume Text</label>
+<textarea id="resume_text" name="resume_text" rows="8" placeholder="Paste your resume here..."></textarea>
+</div>
+<div class="input-card">
+<label>Job Description (Optional)</label>
+<textarea id="job_description" name="job_description" rows="6" placeholder="Paste job description..."></textarea>
+</div>
+<button id="submit-btn" type="submit">✨ Analyze with AI</button>
+</form>
+<div id="loading" class="hidden">
+<div class="loader"></div>
+<h3>Gemini AI is analyzing...</h3>
+<p>Please wait a few seconds.</p>
+</div>
+<div id="error" class="hidden"></div>
+<div id="result" class="hidden result-card"></div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
